@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>세번째 화살 웨이팅</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="위시의 세번째 화살 웨이팅"><meta property="og:description" content="디스데이 보드게임카페, 2027.1.22–1.31, 12:00–21:00">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gasoek+One&family=Gowun+Dodum&family=IBM+Plex+Sans+KR:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--sky:#a6ecf6;--pale:#e3f9fc;--pink:#f7b3c9;--blush:#fde6ee;--hot:#c2305f;--ink:#17394a;--w:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.2}
+.in{max-width:1180px;margin:auto;padding-inline:20px}
+.num{font-family:"Gasoek One","IBM Plex Sans KR",sans-serif;font-weight:400;line-height:1;font-variant-numeric:tabular-nums}
+button{font-family:inherit;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;padding:10px 18px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer}
+button:hover{background:var(--pale)}button:disabled{opacity:.45;cursor:not-allowed}
+button.go{background:var(--hot);border-color:var(--hot);color:#fff}button.go:hover{background:#a3234d}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#msg{background:var(--ink);color:#fff;font-size:15px}#msg p{padding-block:9px}
+</style>
+<div id="msg" role="status"><p class="in">불러오는 중이에요.</p></div>
+
+<main id="v-join">
+<style>
+.hero{background:linear-gradient(#a6ecf6,#e3f9fc 58%,#fde6ee);padding-block:20px 48px}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center}
+.art{display:block;width:100%;height:auto;border-radius:24px}
+h1{margin:0;line-height:0}
+.card{background:#fff;border-radius:24px;padding:26px;box-shadow:0 10px 0 #f7b3c9}
+.card label,.card legend{font-weight:600;display:block;padding:0;margin-bottom:8px}
+.card input[type=text],.card input[type=tel]{width:100%;font-family:inherit;font-size:20px;font-weight:600;padding:13px 14px;border:2px solid var(--ink);border-radius:12px;color:var(--ink);background:#fff}
+.hint{font-size:14px;margin:6px 0 20px}
+fieldset{border:0;padding:0;margin:0}
+.seg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.seg input{position:absolute;opacity:0}
+.seg label{margin:0;display:grid;place-items:center;height:52px;border:2px solid var(--ink);border-radius:12px;font-size:19px;cursor:pointer}
+.seg input:checked+label{background:var(--ink);color:#fff}.seg input:focus-visible+label{outline:3px solid var(--hot);outline-offset:2px}
+.card .ok{display:flex;gap:12px;margin-bottom:20px;cursor:pointer}.ok input{width:26px;height:26px;flex:none;accent-color:var(--hot)}.ok small{display:block;font-size:14px;font-weight:400}
+.card .go{width:100%;min-height:58px;font-size:19px}
+.live{display:flex;justify-content:space-between;gap:12px;padding-bottom:16px;margin-bottom:18px;border-bottom:2px dashed var(--pink);font-weight:600}
+.live b{font-size:22px}
+#ticket{text-align:center}#ticket .num{font-size:120px;color:var(--hot);margin:12px 0}#ticket p{margin-bottom:8px}#ticket button{margin-top:14px}
+@media(max-width:680px){.hero .in{grid-template-columns:minmax(0,1fr);gap:14px}}
+</style>
+<section class="hero"><div class="in">
+ <div><h1><img class="art" src="poster.jpg" width="1024" height="1203" alt="위시의 세번째 화살 팝업 포스터"></h1></div>
+ <div class="card">
+  <form id="form"><p class="live"><span>지금 대기 <b data-c="wait">–</b>팀</span><span id="eta"></span></p>
+   <label for="nick">닉네임</label><input type="text" id="nick" maxlength="10" autocomplete="off" required>
+   <label for="tel" style="margin-top:18px">휴대폰 번호</label><input type="tel" id="tel" inputmode="numeric" maxlength="13" autocomplete="off" placeholder="010-0000-0000" required aria-describedby="telh">
+   <p class="hint" id="telh">순서가 되면 이 번호로 문자를 보내 드려요.</p>
+   <fieldset><legend>인원</legend><div class="seg" id="seg"></div></fieldset>
+   <p class="hint" id="sum"></p>
+   <label class="ok" for="agree"><input type="checkbox" id="agree" required><span>휴대폰 번호 수집에 동의해요.<small>입장 안내 문자에만 쓰고, 다음 날 자동으로 지워요. 동의하지 않으면 문자를 받을 수 없으니 스태프에게 말씀해 주세요.</small></span></label>
+   <button class="go" id="send" disabled>대기 번호 받기</button></form>
+  <div id="closed" hidden><h2 id="c-h"></h2><p id="c-p" style="margin-top:10px"></p></div>
+  <div id="ticket" hidden aria-live="polite"><p id="t-name"></p><p class="num" id="t-n"></p><p id="t-a"></p><p id="t-s"></p><button id="t-ok">확인</button><button id="t-x">대기 취소</button><p id="t-q" hidden style="margin-top:14px">정말 취소할까요? 순서가 사라져요.<br><button id="t-y" class="go">취소하기</button> <button id="t-no">계속 기다리기</button></p></div>
+ </div></div></section>
+
+<style>
+.info{background:var(--blush);padding-block:52px}.info .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px}
+.info dl{margin-top:18px;display:grid;gap:14px}.info dt{font-size:14px;font-weight:600}.info dd{font-size:18px}
+.pk{margin-top:18px}.pk li{padding:11px 0;border-top:2px solid #fff;font-size:17px}
+.price{font-size:44px;color:var(--hot);margin-top:14px}
+.note{background:var(--pink);padding-block:30px}.note li{padding:3px 0}
+.foot{font-size:14px;padding-block:24px}
+@media(max-width:680px){.info .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="info"><div class="in">
+ <div><h2>디스데이 보드게임카페</h2><dl><div><dt>기간</dt><dd>2027년 1월 22일(금) – 1월 31일(일)</dd></div><div><dt>시간</dt><dd>12:00 – 21:00</dd></div><div><dt>주소</dt><dd>경기도 남양주시 호평로46번길 8, 201호</dd></div><div><dt>럭키드로우와 가챠</dt><dd>상품은 추후 공지돼요.</dd></div></dl></div>
+ <div><h2>큐피드 위시 패키지</h2><p class="num price">10,000원</p><ul class="pk"><li>종이컵</li><li>엽서</li><li>포토카드 2종</li><li>들키면 안돼! 세 번째 화살 효력 검진표</li><li>기본 음료 1잔</li><li>보드게임 1시간</li></ul></div></div></section>
+<section class="note"><ul class="in"><li><b>1인 1패키지 주문이 필수예요.</b></li><li>특전, 럭키드로우, 가챠는 변경되거나 일찍 소진될 수 있어요.</li></ul></section>
+<footer class="foot"><p class="in">본 행사는 생일카페와 같은 비공식 팬 이벤트로, 아티스트 및 소속사와 무관하며 영리적 목적 없이 진행됩니다. 주최 @HEY_THISDAY</p><p class="in" id="sl" style="margin-top:10px"><a href="#staff" style="color:inherit;display:inline-block;padding:10px 0">스태프</a></p></footer>
+</main>
+
+
+<main id="v-staff" hidden>
+<style>
+#v-staff{background:#fff;padding-block:30px 60px;min-height:90vh}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:22px 0;background:var(--pale);border-radius:18px;padding:18px 8px}.kpi div{text-align:center;font-size:15px}.kpi b{display:block;font-size:40px;font-weight:400}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.cols h3,summary{font-size:20px;font-weight:700}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 0;border-bottom:2px solid var(--pale)}
+.row .num{font-size:30px;width:1.9em}.row div{flex:1 1 130px}.row small{display:block;font-size:14px}.row .late{color:var(--hot);font-weight:700}
+.called .row{background:var(--blush);border:0;border-radius:14px;padding:12px;margin-top:8px}
+.sms{flex-basis:100%!important;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sms p{flex:1 1 100%;background:#fff;border-radius:10px;padding:10px 12px}
+a.b{display:inline-flex;align-items:center;min-height:44px;padding:10px 18px;border-radius:12px;background:var(--hot);color:#fff;font-weight:600;line-height:1.2;text-decoration:none}
+#gate{max-width:380px;margin:40px auto;display:grid;gap:14px}.pin{font:600 20px "IBM Plex Sans KR",sans-serif;width:100%;padding:12px 14px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink)}
+details{margin-top:34px}summary{cursor:pointer;min-height:44px}
+.set{margin-top:30px;padding-top:24px;border-top:2px solid var(--pale);display:grid;gap:16px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 12px 10px 18px;border-radius:14px;display:flex;gap:14px;align-items:center;width:max-content;max-width:calc(100vw - 32px);z-index:9}
+@media(max-width:680px){.cols{grid-template-columns:minmax(0,1fr)}.kpi b{font-size:30px}}
+</style>
+<form class="in" id="gate" hidden><h2 id="g-h">스태프 로그인</h2><label for="pin" id="g-l">스태프 비밀번호</label><input class="pin" id="pin" type="password" maxlength="40" autocomplete="current-password"><button class="go">들어가기</button><p id="gmsg" role="alert"></p></form>
+<div class="in" id="desk"><div class="top"><h2 id="s-day">오늘 대기</h2><div class="acts"><button class="go" id="next">다음 팀 호출</button><button id="pause">접수 멈추기</button></div></div>
+<div class="kpi"><div><b class="num" data-c="wait">–</b>대기 팀</div><div><b class="num" data-c="ppl">–</b>대기 인원</div><div><b class="num" data-c="in">–</b>이용 중 팀</div><div><b class="num" data-c="pk">–</b>입장 인원 누적</div></div>
+<div class="cols"><section><div class="called"><h3>호출 중</h3><div id="l-call"></div></div><h3 style="margin-top:28px">대기 중</h3><div id="l-wait"></div></section><section><h3>이용 중</h3><div id="l-in"></div></section></div>
+<details><summary>지난 기록</summary><div id="l-past"></div></details>
+<div class="set"><div class="acts"><span>팀당 예상 대기</span><button id="m-" aria-label="5분 줄이기">−</button><b id="mins" style="min-width:5em;text-align:center"></b><button id="m+" aria-label="5분 늘리기">+</button></div>
+<div class="acts"><a class="b" href="#join">손님 화면 보기</a><button id="logout">로그아웃</button></div>
+<div class="acts"><button id="tw">전화번호 모두 지우기</button><span id="twq" hidden>저장된 전화번호가 지워지고 되돌릴 수 없어요. <button class="go" id="tw2">지우기</button> <button id="tw0">취소</button></span><span id="tc"></span></div>
+<div class="acts"><button id="wipe">오늘 대기 모두 지우기</button><span id="wipeq" hidden>되돌릴 수 없어요. <button class="go" id="wipe2">지우기</button> <button id="wipe0">취소</button></span></div></div></div>
+</main>
+<div id="toast" role="status" hidden><span id="to-t"></span><button id="to-b">되돌리기</button></div>
+
+<script>
+{
+const API='https://xnzphfhcclfnmipzayqj.supabase.co/rest/v1/rpc/',KEY='sb_publishable_lPS5lxD9SEPoMZ7643vwzQ_WbIfqete';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mem={},ls={get:k=>{try{return localStorage.getItem(k)}catch{return mem[k]}},set:(k,v)=>{mem[k]=v;try{v?localStorage.setItem(k,v):localStorage.removeItem(k)}catch{}}};
+async function rpc(f,a={}){
+  const r=await fetch(API+f,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(a)});
+  const t=await r.text(),j=t?JSON.parse(t):null;if(!r.ok)throw Error(j?.message||'net');return j;
+}
+let st=null,data=null,ticket=null,token=ls.get('wl-staff')||'',tid=ls.get('wl-ticket')||'',busy=false,offline=false,undo=null,toTimer=0,tTimer=0,skew=0;
+const view=()=>location.hash==='#staff'?'staff':'join',kiosk=()=>location.hash==='#kiosk';
+$('seg').innerHTML=[1,2,3,4,5,6].map(n=>`<span><input type="radio" name="size" id="size${n}" value="${n}"${n===1?' checked':''}><label for="size${n}">${n}</label></span>`).join('');
+const size=()=>+document.querySelector('[name=size]:checked').value;
+const sum=()=>$('sum').textContent=`1인 1패키지, 총 ${(size()*10000).toLocaleString('ko')}원. 7명부터는 스태프에게 말씀해 주세요.`;
+$('seg').addEventListener('change',sum);sum();
+const fmt=t=>{t=String(t||'').replace(/\D/g,'').slice(0,11);return t.length<4?t:t.length<8?t.slice(0,3)+'-'+t.slice(3):t.slice(0,3)+'-'+t.slice(3,-4)+'-'+t.slice(-4)};
+$('tel').addEventListener('input',e=>{const v=fmt(e.target.value);if(v!==e.target.value)e.target.value=v});
+const text=r=>`[디스데이 보드게임카페] ${r.name}님, 입장 순서예요! 카운터로 와 주세요. (대기 ${r.n}번)`;
+const put=(id,h)=>{const e=$(id);if(e._h!==h){e._h=h;e.innerHTML=h}};
+const ago=t=>Math.max(0,Math.floor((Date.now()+skew-Date.parse(t))/60000));
+function toast(t,u){undo=u||null;$('to-t').textContent=t;$('to-b').hidden=!u;$('toast').hidden=false;clearTimeout(toTimer);toTimer=setTimeout(()=>$('toast').hidden=true,7000)}
+const ERR={dup:'이미 대기 중인 휴대폰 번호예요.',tel:'휴대폰 번호를 다시 확인해 주세요.',closed:'지금은 접수 시간이 아니에요.',paused:'지금은 접수를 쉬고 있어요.',full:'대기가 가득 찼어요. 스태프에게 말씀해 주세요.',input:'입력한 내용을 다시 확인해 주세요.'};
+const fail=e=>{if(e.message==='auth'){signOut();toast('다시 로그인해 주세요.')}else toast(ERR[e.message]||'연결하지 못했어요. 인터넷을 확인하고 다시 눌러 주세요.')};
+
+function drawJoin(){
+  const kstDay=new Date(Date.now()+9*36e5).toISOString().slice(0,10),pre=kstDay<'2027-01-22',post=kstDay>'2027-01-31';
+  let m=offline?'연결이 잠시 끊겼어요. 다시 연결하고 있어요.':!st?'불러오는 중이에요.':'';
+  if(!m&&token&&!st.open)m='스태프로 로그인되어 있어 접수 시간이 아니어도 연습으로 등록할 수 있어요.';
+  $('msg').hidden=!m;$('msg').firstElementChild.textContent=m;
+  document.querySelector('[data-c=wait]').textContent=st?st.waiting:'–';
+  $('eta').textContent=st&&st.mins&&st.waiting?`약 ${st.waiting*st.mins}분 예상`:'';
+  const shut=st&&!token&&(!st.open||st.paused);
+  $('ticket').hidden=!ticket;$('closed').hidden=!!ticket||!shut;$('form').hidden=!!ticket||!!shut;
+  if(shut){const p=st.open;$('c-h').textContent=p?'지금은 접수를 쉬고 있어요':pre?'1월 22일 12시에 열려요':post?'팝업이 끝났어요':'접수는 12시부터 21시까지예요';$('c-p').textContent=post?'찾아와 주셔서 고마워요.':'접수가 열리면 이 화면에서 바로 등록할 수 있어요.'}
+  $('send').disabled=!st||busy;$('sl').hidden=kiosk();
+  if(ticket){
+    const s=ticket.state,w=s==='wait';
+    $('t-name').textContent=`${ticket.name}님의 대기 번호`;$('t-n').textContent=ticket.n;
+    $('t-a').textContent=w?(ticket.ahead?`앞에 ${ticket.ahead}팀이 기다리고 있어요.${ticket.mins?` 약 ${ticket.ahead*ticket.mins}분 예상이에요.`:''}`:'바로 다음 순서예요.'):{call:'입장 순서예요! 카운터로 와 주세요.',in:'입장했어요. 즐거운 시간 보내세요.',done:'이용이 끝났어요. 와 주셔서 고마워요.',no:'불렀을 때 안 계셔서 지나갔어요. 스태프에게 말씀해 주세요.',out:'대기가 취소됐어요.'}[s];
+    $('t-s').textContent=w?(ticket.tel?`순서가 되면 ${fmt(ticket.tel)}로 문자를 보내 드릴게요.`:'순서가 되면 문자를 보내 드릴게요.')+(kiosk()?'':' 이 화면을 열어 두면 순서가 바로 바뀌어 보여요.'):'';
+    $('t-ok').hidden=!kiosk()&&(w||s==='call');$('t-x').hidden=kiosk()||!w||!$('t-q').hidden;if(!w)$('t-q').hidden=true;
+  }
+}
+const btn=(r,to,t,c='')=>`<button class="${c}" data-id="${esc(r.id)}" data-to="${to}">${t}</button>`;
+const row=(r,note,b,x='')=>`<div class="row"><span class="num">${+r.n}</span><div><b>${esc(r.name)}</b><small>${+r.size}명, ${note}</small></div><span class="acts">${b}</span>${x}</div>`;
+const none=t=>`<p style="padding:12px 0">${t}</p>`;
+const LABEL={call:'호출',in:'입장',no:'부재',out:'취소',done:'퇴장',wait:'대기로 복귀'};
+const sms=r=>{const t=String(r.tel||'').replace(/\D/g,'');if(!t)return'<div class="sms"><p>전화번호가 지워졌어요. 직접 불러 주세요.</p></div>';
+  return`<div class="sms"><p><b>${esc(fmt(t))}</b><br>${esc(text(r))}</p><a class="b" href="sms:${t}?&body=${encodeURIComponent(text(r))}">문자 앱 열기</a><button data-cp="tel" data-id="${esc(r.id)}">번호 복사</button><button data-cp="text" data-id="${esc(r.id)}">문구 복사</button>${r.text_at?'':`<button data-sent="${esc(r.id)}">보냈어요</button>`}</div>`};
+const by=s=>data.rows.filter(r=>r.state===s),ppl=a=>a.reduce((s,r)=>s+r.size,0);
+function drawStaff(){
+  $('gate').hidden=!!token;$('desk').hidden=!token||!data;
+  $('msg').hidden=!offline&&(!token||!!data);$('msg').firstElementChild.textContent=offline?'연결이 잠시 끊겼어요. 다시 연결하고 있어요.':'불러오는 중이에요.';
+  const set=!!st?.setup;$('g-h').textContent=set?'스태프 비밀번호 정하기':'스태프 로그인';$('g-l').textContent=set?'새 비밀번호 (6자 이상)':'스태프 비밀번호';$('pin').autocomplete=set?'new-password':'current-password';
+  if(!token||!data)return;
+  const w=by('wait'),c=by('call').sort((a,b)=>Date.parse(b.call_at)-Date.parse(a.call_at)),i=by('in').sort((a,b)=>Date.parse(a.in_at)-Date.parse(b.in_at));
+  const k={wait:w.length,ppl:ppl(w),in:i.length,pk:ppl(i)+ppl(by('done'))};
+  document.querySelectorAll('#v-staff [data-c]').forEach(e=>e.textContent=k[e.dataset.c]);
+  put('l-call',c.map(r=>row(r,r.text_at?`문자 보낸 지 ${ago(r.text_at)}분`:'<span class="late">아직 문자를 안 보냈어요</span>',btn(r,'in','입장')+btn(r,'no','부재'),sms(r))).join('')||none('호출 중인 팀이 없어요.'));
+  put('l-wait',w.map(r=>row(r,`${ago(r.at)}분 기다림`,btn(r,'call','호출')+btn(r,'out','취소'))).join('')||none('기다리는 팀이 없어요.'));
+  put('l-in',i.map(r=>{const l=60-ago(r.in_at);return row(r,l>0?`${l}분 남음`:`<span class="late">1시간 종료, ${-l}분 지남</span>`,btn(r,'done','퇴장'))}).join('')||none('입장하면 보드게임 1시간이 여기서 줄어들어요.'));
+  put('l-past',data.rows.filter(r=>['no','out','done'].includes(r.state)).reverse().map(r=>row(r,LABEL[r.state],btn(r,'wait','대기로 복귀'))).join('')||none('아직 기록이 없어요.'));
+  $('next').disabled=!w.length;$('pause').textContent=data.paused?'접수 다시 열기':'접수 멈추기';
+  $('mins').textContent=data.mins?data.mins+'분':'표시 안 함';$('tc').textContent=`저장된 번호 ${data.tels}개. 다음 날이 되면 자동으로 지워져요.`;
+  const[,m,d]=data.day.split('-');$('s-day').textContent=`${+m}월 ${+d}일 대기`;
+}
+function draw(){const v=view();$('v-join').hidden=v!=='join';$('v-staff').hidden=v!=='staff';v==='join'?drawJoin():drawStaff()}
+let pulling=false;
+async function pull(){
+  if(pulling)return;pulling=true;
+  try{
+    if(view()==='staff'&&token){const d=await rpc('wl_list',{p_token:token});skew=Date.parse(d.now)-Date.now();data=d}
+    else st=await rpc('wl_status');
+    if(view()==='join'&&tid&&!kiosk()){const tk=await rpc('wl_ticket',{p_id:tid});if(tk)ticket={...tk,tel:ticket?.tel};else{ticket=null;tid='';ls.set('wl-ticket','')}}
+    offline=false;
+  }catch(e){if(e.message==='auth')signOut();else offline=true}
+  pulling=false;draw();
+}
+function signOut(){token='';data=null;ls.set('wl-staff','');draw()}
+const act=async(f,a={})=>{try{await rpc(f,{p_token:token,...a});await pull();return true}catch(e){fail(e);return false}};
+
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();if(busy)return;const name=$('nick').value.trim(),tel=$('tel').value.replace(/\D/g,'');
+  const bad=t=>{$('telh').textContent=t;$('telh').style.color='var(--hot)';$('tel').focus()};
+  if(!name)return $('nick').focus();if(!/^01[016789]\d{7,8}$/.test(tel))return bad(ERR.tel);
+  busy=true;$('send').disabled=true;$('send').textContent='등록하는 중';
+  try{
+    const r=await rpc('wl_join',{p_name:name,p_tel:tel,p_size:size(),p_token:token||null});
+    ticket={name,n:r.n,ahead:r.ahead,state:'wait',tel,mins:st?.mins};
+    $('form').reset();sum();$('telh').textContent='순서가 되면 이 번호로 문자를 보내 드려요.';$('telh').style.color='';
+    if(kiosk()){clearTimeout(tTimer);tTimer=setTimeout(closeT,15000)}else{tid=r.id;ls.set('wl-ticket',tid)}
+    scrollTo(0,0);$('ticket').scrollIntoView({block:'center'});
+  }catch(x){x.message==='dup'||x.message==='tel'?bad(ERR[x.message]):fail(x)}
+  busy=false;$('send').textContent='대기 번호 받기';draw();if(ticket)$('ticket').scrollIntoView({block:'center'});
+});
+const closeT=()=>{clearTimeout(tTimer);ticket=null;tid='';ls.set('wl-ticket','');draw();pull()};
+$('t-ok').onclick=closeT;$('t-x').onclick=()=>{$('t-q').hidden=false;draw()};$('t-no').onclick=()=>{$('t-q').hidden=true;draw()};
+$('t-y').onclick=async()=>{try{await rpc('wl_cancel',{p_id:tid});$('t-q').hidden=true;await pull()}catch(e){fail(e)}};
+
+$('gate').onsubmit=async e=>{e.preventDefault();const p=$('pin').value,set=!!st?.setup;$('gmsg').textContent='';
+  if(set&&p.length<6)return $('gmsg').textContent='6자 이상으로 정해 주세요.';
+  try{const t=await rpc(set?'wl_setup':'wl_login',{p_pin:p});if(t&&t!=='locked'){token=t;if(st)st.setup=false;ls.set('wl-staff',t);$('pin').value='';await pull()}else $('gmsg').textContent=t?'여러 번 틀려서 잠겼어요. 10분 뒤에 다시 해 주세요.':'비밀번호가 맞지 않아요.'}
+  catch{$('gmsg').textContent='들어가지 못했어요. 새로고침하고 다시 해 주세요.'}};
+async function move(id,to){const r=data.rows.find(x=>x.id===id);if(!r)return;const old=r.state;if(await act('wl_move',{p_id:id,p_state:to}))toast(`${r.n}번 ${LABEL[to]}`,()=>act('wl_move',{p_id:id,p_state:old,p_undo:true}))}
+$('desk').addEventListener('click',async e=>{
+  const b=e.target.closest('[data-to]'),c=e.target.closest('[data-cp]'),m=e.target.closest('[data-sent]');
+  if(b){b.disabled=true;await move(b.dataset.id,b.dataset.to);b.disabled=false}
+  if(c){const r=data.rows.find(x=>x.id===c.dataset.id);try{await navigator.clipboard.writeText(c.dataset.cp==='tel'?r.tel:text(r));toast('복사했어요.')}catch{toast('복사하지 못했어요. 글자를 길게 눌러 복사해 주세요.')}}
+  if(m){const id=m.dataset.sent;m.disabled=true;if(await act('wl_sent',{p_id:id,p_on:true}))toast('문자 보냄으로 표시했어요.',()=>act('wl_sent',{p_id:id,p_on:false}));else m.disabled=false}
+});
+$('next').onclick=()=>{const w=by('wait')[0];if(w){$('next').disabled=true;move(w.id,'call')}};
+$('to-b').onclick=()=>{const u=undo;$('toast').hidden=true;u?.()};
+const conf=c=>act('wl_conf',{p_paused:data.paused,p_mins:data.mins,...c});
+$('pause').onclick=()=>conf({p_paused:!data.paused});$('m-').onclick=()=>conf({p_mins:data.mins-5});$('m+').onclick=()=>conf({p_mins:data.mins+5});
+for(const[a,q,y,n,w]of[['wipe','wipeq','wipe2','wipe0','day'],['tw','twq','tw2','tw0','tel']]){const s=v=>{$(q).hidden=!v;$(a).hidden=v};$(a).onclick=()=>s(true);$(n).onclick=()=>s(false);$(y).onclick=async()=>{if(await act('wl_wipe',{p_what:w}))toast('지웠어요.');s(false)}}
+$('logout').onclick=signOut;
+addEventListener('hashchange',()=>{scrollTo(0,0);draw();pull()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)pull()});
+setInterval(()=>{if(!document.hidden)pull()},8000);draw();pull();
+}
+</script>
+</body></html>
