@@ -139,8 +139,7 @@ const fail=e=>{if(e.message==='auth'){signOut();toast('다시 로그인해 주�
 function drawJoin(){
   const kstDay=new Date(Date.now()+9*36e5).toISOString().slice(0,10),pre=kstDay<'2027-01-22',post=kstDay>'2027-01-31';
   let m=offline?'연결이 잠시 끊겼어요. 다시 연결하고 있어요.':!st?'불러오는 중이에요.':'';
-  if(!m&&st.test)m='지금은 연습 기간이에요. 편하게 등록해 보세요. 실제 접수는 1월 22일 12시에 시작해요.';
-  if(!m&&token&&!st.open)m='스태프로 로그인되어 있어 접수 시간이 아니어도 연습으로 등록할 수 있어요.';
+  if(!m&&token&&!st.open)m='스태프로 로그인되어 있어 접수 시간이 아니어도 등록할 수 있어요.';
   $('msg').hidden=!m;$('msg').firstElementChild.textContent=m;
   document.querySelector('[data-c=wait]').textContent=st?st.waiting:'-';
   $('eta').textContent=st&&st.mins&&st.waiting?`약 ${st.waiting*st.mins}분 예상`:'';
